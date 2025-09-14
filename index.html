@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoderVault RDP - Untraceable & Anonymous RDPs</title>
+    <link rel="icon" type="image/png" href="https://images.cloudclusters.io/56a84f92ba4a4b66ba8d22bda0456d24/rdp.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-cyan: #08fdd8;
+            --neon-blue: #0077ff;
+            --dark-bg: #030303;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: #e5e7eb;
+        }
+        .glassmorphism {
+            background: rgba(10, 10, 10, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .hero-bg {
+            background-color: var(--dark-bg);
+            background-image: 
+                radial-gradient(at 15% 95%, hsla(212,100%,50%,0.2) 0px, transparent 50%),
+                radial-gradient(at 80% 20%, hsla(170,100%,53%,0.25) 0px, transparent 50%);
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px 0px rgba(8, 253, 216, 0.4);
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            background: transparent;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px 5px rgba(8, 253, 216, 0.6);
+            background: rgba(8, 253, 216, 0.1);
+        }
+        .feature-card {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            border-color: var(--neon-cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(8, 253, 216, 0.1);
+        }
+        .plan-card {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 119, 255, 0.15) 0%, rgba(0, 119, 255, 0) 70%);
+            transition: opacity 0.5s ease;
+            opacity: 0;
+            transform: scale(0.5);
+        }
+        .plan-card:hover::before {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .plan-card:hover {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 40px -10px rgba(0, 119, 255, 0.5);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--neon-cyan);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .star-rating .filled {
+            color: #f59e0b;
+        }
+        @keyframes subtle-glow {
+            0% { text-shadow: 0 0 4px var(--neon-cyan); }
+            50% { text-shadow: 0 0 8px var(--neon-cyan); }
+            100% { text-shadow: 0 0 4px var(--neon-cyan); }
+        }
+        .glowing-text {
+            animation: subtle-glow 3s ease-in-out infinite;
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: #374151; /* gray-700 */
+            height: 0.5rem;
+            border-radius: 0.5rem;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -4px;
+            height: 1.25rem;
+            width: 1.25rem;
+            background-color: var(--neon-cyan);
+            border-radius: 9999px;
+            border: 2px solid var(--dark-bg);
+        }
+        /* Hide number input arrows */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Floating Animation */
+        @keyframes float-up-down {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        .floating-animation {
+            animation: float-up-down 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Header -->
+    <header id="home" class="fixed top-0 left-0 right-0 z-50 glassmorphism">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-wider">
+                <span class="text-blue-500">Coder</span><span class="text-cyan-400">Vault</span>
+            </h1>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link text-gray-300 hover:text-white">Home</a>
+                <a href="#plans" class="nav-link text-gray-300 hover:text-white">Plans</a>
+                <a href="#reviews" class="nav-link text-gray-300 hover:text-white">Reviews</a>
+                <a href="#faq" class="nav-link text-gray-300 hover:text-white">FAQ</a>
+                <a href="#contact" class="nav-link text-gray-300 hover:text-white">Contact</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#home" class="block py-2 text-gray-300 hover:text-white">Home</a>
+            <a href="#plans" class="block py-2 text-gray-300 hover:text-white">Plans</a>
+            <a href="#reviews" class="block py-2 text-gray-300 hover:text-white">Reviews</a>
+            <a href="#faq" class="block py-2 text-gray-300 hover:text-white">FAQ</a>
+            <a href="#contact" class="block py-2 text-gray-300 hover:text-white">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="min-h-screen flex items-center justify-center hero-bg pt-24 pb-12 md:pt-20">
+            <div class="container mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <!-- Left Side: Text Content -->
+                    <div class="text-center md:text-left">
+                        <h2 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tighter">
+                            Erase Your Digital Footprint.
+                        </h2>
+                        <h3 class="text-lg md:text-xl mt-6 max-w-xl mx-auto md:mx-0 text-gray-300">
+                            Operate with absolute anonymity. Our <span class="text-cyan-400 glowing-text">zero-log</span> RDPs provide a secure, untraceable environment where your actions are yours alone. Unleash your potential without limits or oversight.
+                        </h3>
+                        <div class="mt-6 inline-block bg-yellow-400/20 border border-yellow-500 text-yellow-300 text-base font-semibold px-5 py-3 rounded-full">
+                            ✨ SPECIAL OFFER: Buy 1 month, get a <span class="font-bold text-yellow-200">50% DISCOUNT</span> on every additional month!
+                        </div>
+                        <div class="mt-6 flex justify-center md:justify-start items-center gap-3">
+                            <img src="https://s2.coinmarketcap.com/static/img/coins/64x64/825.png" alt="USDT Accepted" class="w-10 h-10 floating-animation">
+                            <p class="text-gray-400">Secure & Anonymous Payments via USDT</p>
+                        </div>
+                        <a href="#plans" class="cta-button inline-block mt-8 font-bold py-4 px-10 rounded-lg text-lg">
+                            Secure Your Anonymous Desktop
+                        </a>
+                    </div>
+                    <!-- Right Side: Server Image -->
+                    <div class="flex justify-center items-center p-4">
+                        <img src="https://www.prabhuhost.com/cdnv2/images/hosting-1.png" 
+                             alt="Secure RDP Server Illustration" 
+                             class="w-64 h-64 md:w-80 md:h-80 object-contain floating-animation"
+                             style="animation-duration: 6s;"
+                             onerror="this.onerror=null;this.src='https://placehold.co/320x320/030303/08fdd8?text=CoderVault';">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Principles Section -->
+        <section class="py-20 bg-black/50 reveal">
+            <div class="container mx-auto px-6">
+                 <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold">Our Core Principles</h2>
+                    <p class="text-gray-400 mt-2">The foundation of your digital freedom.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="feature-card glassmorphism p-6 rounded-xl">
+                        <div class="bg-red-500/10 p-3 rounded-lg w-12 h-12 mb-4"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-400"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="m4.93 4.93 14.14 14.14"></path></svg></div>
+                        <h4 class="font-bold text-lg mb-2">Absolute No-Logs Guarantee</h4>
+                        <p class="text-gray-400 text-sm">We don't see, track, or store your activity. Period. Your actions are yours alone, ensuring complete deniability.</p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="feature-card glassmorphism p-6 rounded-xl">
+                        <div class="bg-yellow-500/10 p-3 rounded-lg w-12 h-12 mb-4"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-yellow-400"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></div>
+                        <h4 class="font-bold text-lg mb-2">Untraceable Crypto Payments</h4>
+                        <p class="text-gray-400 text-sm">Purchase with USDT (TRC20). No names, no banks, no paper trails. Pure anonymity from day one.</p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="feature-card glassmorphism p-6 rounded-xl">
+                         <div class="bg-green-500/10 p-3 rounded-lg w-12 h-12 mb-4"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-400"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+                        <h4 class="font-bold text-lg mb-2">Unrestricted Admin Access</h4>
+                        <p class="text-gray-400 text-sm">No limitations. Install any software, run any process. Your desktop, your rules. True administrative freedom.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plans Section -->
+        <section id="plans" class="py-20 reveal">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                     <div class="flex justify-center items-center mb-4">
+                        <img src="https://contabo.com/logos/Windows.svg" alt="Windows Icon" class="w-12 h-12">
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold">Choose Your Power Level</h2>
+                    <p class="text-gray-400 mt-2">All plans come with Windows 10 Pro & Unlimited Bandwidth.</p>
+                </div>
+                <div id="plans-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Plans will be injected here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Use Cases Section -->
+        <section class="py-20 bg-black/50 reveal">
+            <div class="container mx-auto px-6">
+                 <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold">Unleash Your Potential</h2>
+                    <p class="text-gray-400 mt-2">What will you do with complete freedom?</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glassmorphism p-6 rounded-lg text-center">
+                        <h3 class="font-bold text-cyan-400 text-lg mb-2">Secure Development</h3>
+                        <p class="text-sm text-gray-400">Code and test in a sandboxed, private environment without risking your local machine.</p>
+                    </div>
+                     <div class="glassmorphism p-6 rounded-lg text-center">
+                        <h3 class="font-bold text-cyan-400 text-lg mb-2">Privacy Research</h3>
+                        <p class="text-sm text-gray-400">Conduct sensitive research and browse the web without leaving a trace or being tracked.</p>
+                    </div>
+                     <div class="glassmorphism p-6 rounded-lg text-center">
+                        <h3 class="font-bold text-cyan-400 text-lg mb-2">Remote Workstation</h3>
+                        <p class="text-sm text-gray-400">Access a powerful, persistent desktop from anywhere in the world on any device.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="reviews" class="py-20 reveal">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold">Trusted by Users Worldwide</h2>
+                </div>
+                <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Reviews will be injected here by JavaScript -->
+                </div>
+                <div class="text-center mt-12">
+                    <button id="load-more-reviews" class="cta-button font-bold py-3 px-8 rounded-lg text-base">
+                        Read More Reviews
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Modal -->
+        <div id="order-modal" class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 hidden">
+            <div class="glassmorphism rounded-xl p-6 md:p-8 max-w-4xl w-full mx-4 relative transform transition-all duration-300 scale-95 opacity-0 overflow-y-auto max-h-screen">
+                <button id="close-modal-button" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+                <div id="modal-content-order">
+                    <h3 class="text-2xl font-bold mb-4">Customize Your Rig</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Customization Sliders -->
+                        <div class="space-y-6">
+                            <h4 id="modal-plan-name" class="text-xl font-semibold text-cyan-400 mb-4"></h4>
+                            <div>
+                                <label for="ram-slider" class="block mb-2">RAM: <span id="ram-value" class="font-bold">8 GB</span></label>
+                                <input id="ram-slider" type="range" min="8" max="32" step="2" value="8" class="w-full">
+                            </div>
+                            <div>
+                                <label for="cpu-slider" class="block mb-2">CPU Cores: <span id="cpu-value" class="font-bold">4 Cores</span></label>
+                                <input id="cpu-slider" type="range" min="4" max="20" step="1" value="4" class="w-full">
+                            </div>
+                            <div>
+                                <label for="storage-slider" class="block mb-2">NVMe Storage: <span id="storage-value" class="font-bold">250 GB</span></label>
+                                <input id="storage-slider" type="range" min="250" max="2000" step="50" value="250" class="w-full">
+                            </div>
+                        </div>
+                        <!-- Order Summary -->
+                        <div class="bg-gray-900/50 p-6 rounded-lg flex flex-col">
+                            <h4 class="text-lg font-semibold mb-4">Order Summary</h4>
+                             <div class="space-y-4 flex-grow">
+                                <div>
+                                    <label for="duration-selector" class="block text-sm text-gray-400 mb-2">Duration (Months)</label>
+                                    <div class="flex items-center">
+                                        <button id="duration-minus" class="px-3 py-1 bg-gray-700 rounded-l-md hover:bg-gray-600">-</button>
+                                        <input id="duration-selector" type="number" value="1" min="1" max="12" class="w-16 text-center bg-gray-800 border-t border-b border-gray-700 appearance-none">
+                                        <button id="duration-plus" class="px-3 py-1 bg-gray-700 rounded-r-md hover:bg-gray-600">+</button>
+                                    </div>
+                                </div>
+                                <p id="discount-info" class="text-xs text-green-400 hidden">A 50% discount is applied!</p>
+                            </div>
+                            <div class="border-t border-gray-700 my-4"></div>
+                            <div class="text-2xl font-bold">
+                                Total Price: $<span id="final-price">15</span>
+                            </div>
+                             <button id="proceed-to-payment" class="w-full mt-6 bg-cyan-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-cyan-700 transition-all">Proceed to Secure Checkout</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Payment Screen -->
+                <div id="modal-content-payment" class="hidden">
+                    <div class="flex justify-center items-center gap-3 mb-4">
+                        <img src="https://s2.coinmarketcap.com/static/img/coins/64x64/825.png" alt="USDT Icon" class="w-8 h-8">
+                        <h3 class="text-2xl font-bold">Anonymous USDT Payment</h3>
+                    </div>
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                         <!-- QR and Address -->
+                        <div class="text-center bg-gray-900/50 p-6 rounded-lg">
+                            <p class="text-gray-300 mb-2">Send <span class="font-bold text-white" id="payment-amount"></span> USDT to this address.</p>
+                            <p class="text-sm text-yellow-400 font-bold mb-4">TRC20 Network Only</p>
+                            <div class="bg-white p-2 inline-block rounded-lg">
+                                 <div id="qr-code"></div>
+                            </div>
+                            <div class="flex items-center bg-gray-800 p-2 rounded-md mt-4">
+                                <p id="usdt-address" class="font-mono text-xs break-all flex-grow">TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</p>
+                                <button id="copy-address-button" class="ml-2 p-1 text-gray-400 hover:text-white" title="Copy Address">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" /><path d="M4 3a2 2 0 012-2h6a2 2 0 012 2v2h2a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9H4a2 2 0 01-2-2V5a2 2 0 012-2h2V3z" /></svg>
+                                </button>
+                                <span id="copy-confirm-msg" class="text-cyan-400 text-xs ml-2 hidden">Copied!</span>
+                            </div>
+                        </div>
+                        <!-- Proof Form -->
+                        <div class="bg-gray-900/50 p-6 rounded-lg">
+                             <h4 class="text-lg font-semibold mb-4 text-cyan-400">Final Step: Confirm Payment</h4>
+                            <p class="text-sm text-gray-400 mb-4">After payment, submit your details. RDP access will be sent to your email.</p>
+                            <div>
+                                <label for="email" class="block text-sm text-gray-400">Email for Delivery</label>
+                                <p class="text-xs text-gray-500 mb-1">Use any email you have access to. It will be purged after delivery.</p>
+                                <input type="email" id="email" class="w-full bg-gray-800 border border-gray-700 rounded-md p-2 focus:ring-cyan-500 focus:border-cyan-500 placeholder-gray-500" placeholder="your-email@provider.com">
+                                <p id="email-error" class="text-red-400 text-xs mt-1 hidden"></p>
+                            </div>
+                            <div class="mt-4">
+                                <label for="tx-hash" class="block text-sm text-gray-400 mb-1">Transaction Hash (TXID)</label>
+                                <input type="text" id="tx-hash" class="w-full bg-gray-800 border border-gray-700 rounded-md p-2 focus:ring-cyan-500 focus:border-cyan-500 placeholder-gray-500" placeholder="64-character hash">
+                                <p id="tx-hash-error" class="text-red-400 text-xs mt-1 hidden"></p>
+                            </div>
+                            <button id="submit-proof" class="w-full mt-6 bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition-all">Submit Proof of Payment</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Confirmation Screen -->
+                <div id="modal-content-confirmation" class="hidden text-center">
+                    <div class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-400"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Order Submitted</h3>
+                    <p class="text-gray-400 max-w-md mx-auto">Verification in progress. Your RDP details will be sent to your provided email. For your privacy, this order record will be purged after delivery.</p>
+                     <button id="close-confirmation" class="mt-6 bg-gray-700 text-white font-bold py-2 px-6 rounded-lg hover:bg-gray-600 transition-all">Close</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FAQ Section -->
+        <section id="faq" class="py-20 bg-black/50 reveal">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold">Frequently Asked Questions</h2>
+                </div>
+                <div class="max-w-3xl mx-auto space-y-4">
+                    <div class="faq-item glassmorphism rounded-lg">
+                        <button class="faq-question w-full text-left p-6 flex justify-between items-center">
+                            <span class="font-semibold">What is your 'No-Log' policy?</span>
+                            <span class="transform transition-transform duration-300 text-cyan-400">+</span>
+                        </button>
+                        <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                            <p class="p-6 pt-0 text-gray-400">Our no-log policy is simple: we do not monitor, record, or store any data related to your RDP activity. Your actions are your own. We do not keep connection logs, IP addresses, or session information. Your privacy is paramount.</p>
+                        </div>
+                    </div>
+                     <div class="faq-item glassmorphism rounded-lg">
+                        <button class="faq-question w-full text-left p-6 flex justify-between items-center">
+                            <span class="font-semibold">Why only cryptocurrency?</span>
+                            <span class="transform transition-transform duration-300 text-cyan-400">+</span>
+                        </button>
+                        <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                            <p class="p-6 pt-0 text-gray-400">Cryptocurrencies provide a layer of anonymity that traditional payment methods like credit cards or bank transfers do not. We use USDT (TRC20) for fast, low-fee, and private transactions, protecting your identity from the very start.</p>
+                        </div>
+                    </div>
+                     <div class="faq-item glassmorphism rounded-lg">
+                        <button class="faq-question w-full text-left p-6 flex justify-between items-center">
+                            <span class="font-semibold">How long does delivery take?</span>
+                            <span class="transform transition-transform duration-300 text-cyan-400">+</span>
+                        </button>
+                        <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                            <p class="p-6 pt-0 text-gray-400">After we confirm your USDT payment on the blockchain, your RDP details will be manually verified and sent to your provided email. This process is typically completed within 1-3 hours, but can sometimes take up to 12 hours depending on network congestion and order volume.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item glassmorphism rounded-lg">
+                        <button class="faq-question w-full text-left p-6 flex justify-between items-center">
+                            <span class="font-semibold">What is an RDP?</span>
+                            <span class="transform transition-transform duration-300 text-cyan-400">+</span>
+                        </button>
+                        <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                            <p class="p-6 pt-0 text-gray-400">RDP stands for Remote Desktop Protocol. It's a technology that allows you to connect to and control another computer over a network connection. Our service provides you with a private, powerful Windows computer in the cloud that you can access from anywhere.</p>
+                        </div>
+                    </div>
+                     <div class="faq-item glassmorphism rounded-lg">
+                        <button class="faq-question w-full text-left p-6 flex justify-between items-center">
+                            <span class="font-semibold">Can I perform any activity on the RDP?</span>
+                            <span class="transform transition-transform duration-300 text-cyan-400">+</span>
+                        </button>
+                        <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                            <p class="p-6 pt-0 text-gray-400">Yes. With full admin access and our strict no-log policy, you have the freedom to perform any activity. We provide the secure environment; you are responsible for using it in compliance with applicable laws. We do not police our users.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 reveal">
+            <div class="container mx-auto px-6 text-center">
+                 <h2 class="text-3xl md:text-4xl font-bold">Contact for Custom Quotes</h2>
+                 <p class="text-gray-400 mt-2 mb-8 max-w-xl mx-auto">Need more power? Contact us for a custom quote on a high-performance rig. We recommend using an anonymous email service.</p>
+                 <div class="glassmorphism rounded-xl max-w-2xl mx-auto p-8">
+                     <p class="text-lg">Our Secure Email:</p>
+                     <a href="mailto:privacy@codervault.onion" class="text-2xl font-bold text-cyan-400 hover:text-cyan-300 transition-colors">privacy@codervault.onion</a>
+                     <p class="text-sm text-gray-500 mt-4">(This is a fictional address for demonstration)</p>
+                 </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black/50 border-t border-gray-800">
+        <div class="container mx-auto px-6 py-6 text-gray-500 text-sm">
+             <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <p>&copy; 2025 CoderVault RDP. All Rights Reserved.</p>
+                <div class="flex items-center">
+                    <span class="h-2 w-2 rounded-full bg-green-500 mr-2"></span>
+                    <span>All Systems Operational</span>
+                </div>
+                 <p>Strict No-Log Policy. For Professional & Educational Use.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // FAQ Accordion
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                const answer = item.querySelector('.faq-answer');
+                const icon = question.querySelector('span:last-child');
+
+                question.addEventListener('click', () => {
+                    const isOpen = answer.classList.contains('max-h-96');
+                    
+                    faqItems.forEach(otherItem => {
+                        otherItem.querySelector('.faq-answer').classList.remove('max-h-96');
+                        otherItem.querySelector('.faq-question span:last-child').classList.remove('rotate-45');
+                    });
+
+                    if (!isOpen) {
+                        answer.classList.add('max-h-96');
+                        icon.classList.add('rotate-45');
+                    }
+                });
+            });
+
+            // Plans Data
+            const plans = [
+                { name: 'Essential Vault', ram: 8, cpu: 4, storage: 250, price: 15 },
+                { name: 'Performance Vault', ram: 12, cpu: 6, storage: 400, price: 20 },
+                { name: 'Elite Vault', ram: 16, cpu: 8, storage: 600, price: 25 },
+            ];
+            
+            const otherFeatures = ['Full Admin Access', 'Zero-Logs Guarantee', 'Unlimited Bandwidth'];
+
+            const plansGrid = document.getElementById('plans-grid');
+
+            function renderPlans() {
+                plansGrid.innerHTML = '';
+                plans.forEach(plan => {
+                    const planCard = document.createElement('div');
+                    planCard.className = 'plan-card glassmorphism p-8 rounded-xl flex flex-col transition-all duration-300';
+                    const otherFeaturesHTML = otherFeatures.map(feature => `
+                        <li class="flex items-center space-x-3 text-sm">
+                            <svg class="flex-shrink-0 w-4 h-4 text-cyan-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            <span>${feature}</span>
+                        </li>`).join('');
+
+                    planCard.innerHTML = `
+                        <h3 class="text-2xl font-bold text-blue-400">${plan.name}</h3>
+                        <div class="my-4">
+                            <span class="text-4xl font-extrabold">$${plan.price}</span>
+                            <span class="text-base font-medium text-gray-400">/month</span>
+                        </div>
+                        <div class="space-y-3 text-left bg-gray-900/50 p-4 rounded-lg">
+                            <p><strong>${plan.cpu}</strong> Cores</p>
+                            <p><strong>${plan.ram}</strong> GB RAM</p>
+                            <p><strong>${plan.storage}</strong> GB NVMe SSD</p>
+                        </div>
+                        <ul class="space-y-2 text-left flex-grow mt-4">
+                            <li class="flex items-center space-x-3 text-sm">
+                                <img src="https://contabo.com/logos/Windows.svg" alt="Windows 10 Pro" class="w-4 h-4">
+                                <span><strong>Windows 10 Pro</strong> Activated</span>
+                            </li>
+                            ${otherFeaturesHTML}
+                        </ul>
+                        <button class="order-button w-full mt-8 bg-blue-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-blue-700 transition-all z-10 relative"
+                            data-name="${plan.name}" 
+                            data-ram="${plan.ram}" 
+                            data-cpu="${plan.cpu}" 
+                            data-storage="${plan.storage}" 
+                            data-price="${plan.price}">
+                            Customize & Order
+                        </button>
+                    `;
+                    plansGrid.appendChild(planCard);
+                });
+
+                // Add Custom Rig Card
+                const customCard = document.createElement('div');
+                customCard.className = 'plan-card glassmorphism p-8 rounded-xl flex flex-col transition-all duration-300 border-dashed border-2 border-gray-700 hover:border-cyan-400 items-center justify-center text-center';
+                customCard.innerHTML = `
+                    <h3 class="text-2xl font-bold text-cyan-400">Build a<br>Custom Rig</h3>
+                    <p class="text-gray-400 mt-4 flex-grow">Need more power? Configure a machine up to 32GB RAM & 20 Cores.</p>
+                     <button class="order-button w-full mt-8 bg-cyan-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-cyan-700 transition-all z-10 relative"
+                        data-name="Custom Rig" 
+                        data-ram="16" 
+                        data-cpu="8" 
+                        data-storage="500" 
+                        data-price="30">
+                        Configure Now
+                    </button>
+                `;
+                plansGrid.appendChild(customCard);
+
+                document.querySelectorAll('.order-button').forEach(button => {
+                    button.addEventListener('click', openOrderModal);
+                });
+            }
+            renderPlans();
+
+
+            // Order Modal Logic
+            const modal = document.getElementById('order-modal');
+            const closeModalButton = document.getElementById('close-modal-button');
+            const modalOrder = document.getElementById('modal-content-order');
+            const modalPayment = document.getElementById('modal-content-payment');
+            const modalConfirmation = document.getElementById('modal-content-confirmation');
+            const proceedToPaymentBtn = document.getElementById('proceed-to-payment');
+            const submitProofBtn = document.getElementById('submit-proof');
+            const closeConfirmationBtn = document.getElementById('close-confirmation');
+
+            let basePrice = 0;
+            let currentOrder = {};
+            const TELEGRAM_BOT_TOKEN = '8186682893:AAEpYB4by_8XEqRLMvXhiBKrxLijLXn_IhQ';
+            const TELEGRAM_CHAT_ID = '6707134750';
+
+            function updatePrice() {
+                const ram = parseInt(document.getElementById('ram-slider').value);
+                const cpu = parseInt(document.getElementById('cpu-slider').value);
+                const storage = parseInt(document.getElementById('storage-slider').value);
+                const duration = parseInt(document.getElementById('duration-selector').value);
+
+                const baseRam = parseInt(document.getElementById('ram-slider').dataset.base);
+                const baseCpu = parseInt(document.getElementById('cpu-slider').dataset.base);
+                const baseStorage = parseInt(document.getElementById('storage-slider').dataset.base);
+                
+                const ramCost = (ram - baseRam) * 1.25;
+                const cpuCost = (cpu - baseCpu) * 2.5;
+                const storageCost = (storage - baseStorage) / 50 * 2;
+                
+                const monthlyPrice = basePrice + ramCost + cpuCost + storageCost;
+                let finalPrice;
+                const discountInfo = document.getElementById('discount-info');
+
+                if (duration >= 2) {
+                    // Full price for the first month, 50% off for subsequent months
+                    finalPrice = monthlyPrice + (monthlyPrice * (duration - 1) * 0.5);
+                    discountInfo.textContent = 'A 50% discount is applied on additional months!';
+                    discountInfo.classList.remove('hidden');
+                } else {
+                    finalPrice = monthlyPrice * duration;
+                    discountInfo.classList.add('hidden');
+                }
+                
+                document.getElementById('final-price').textContent = Math.ceil(finalPrice);
+            }
+
+            function openOrderModal(e) {
+                const { name, ram, cpu, storage, price } = e.target.dataset;
+                
+                basePrice = parseInt(price);
+
+                modalOrder.classList.remove('hidden');
+                modalPayment.classList.add('hidden');
+                modalConfirmation.classList.add('hidden');
+                
+                document.getElementById('modal-plan-name').textContent = name;
+                
+                const ramSlider = document.getElementById('ram-slider');
+                const cpuSlider = document.getElementById('cpu-slider');
+                const storageSlider = document.getElementById('storage-slider');
+                
+                ramSlider.value = ram;
+                ramSlider.dataset.base = ram;
+                document.getElementById('ram-value').textContent = `${ram} GB`;
+
+                cpuSlider.value = cpu;
+                cpuSlider.dataset.base = cpu;
+                document.getElementById('cpu-value').textContent = `${cpu} Cores`;
+
+                storageSlider.value = storage;
+                storageSlider.dataset.base = storage;
+                document.getElementById('storage-value').textContent = `${storage} GB`;
+
+                document.getElementById('duration-selector').value = 1;
+                
+                updatePrice();
+
+                modal.classList.remove('hidden');
+                setTimeout(() => modal.querySelector('.glassmorphism').classList.remove('scale-95', 'opacity-0'), 10);
+            }
+            
+            function closeModal() {
+                modal.querySelector('.glassmorphism').classList.add('scale-95', 'opacity-0');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            }
+
+            closeModalButton.addEventListener('click', closeModal);
+            closeConfirmationBtn.addEventListener('click', closeModal);
+
+            document.getElementById('ram-slider').addEventListener('input', e => {
+                document.getElementById('ram-value').textContent = `${e.target.value} GB`;
+                updatePrice();
+            });
+            document.getElementById('cpu-slider').addEventListener('input', e => {
+                document.getElementById('cpu-value').textContent = `${e.target.value} Cores`;
+                updatePrice();
+            });
+            document.getElementById('storage-slider').addEventListener('input', e => {
+                document.getElementById('storage-value').textContent = `${e.target.value} GB`;
+                updatePrice();
+            });
+            
+            // Duration selector logic
+            const durationInput = document.getElementById('duration-selector');
+            document.getElementById('duration-minus').addEventListener('click', () => {
+                if (durationInput.value > 1) {
+                    durationInput.value--;
+                    updatePrice();
+                }
+            });
+            document.getElementById('duration-plus').addEventListener('click', () => {
+                if (durationInput.value < 12) {
+                    durationInput.value++;
+                    updatePrice();
+                }
+            });
+            durationInput.addEventListener('change', updatePrice);
+
+
+            proceedToPaymentBtn.addEventListener('click', () => {
+                currentOrder = {
+                    name: document.getElementById('modal-plan-name').textContent,
+                    ram: document.getElementById('ram-slider').value,
+                    cpu: document.getElementById('cpu-slider').value,
+                    storage: document.getElementById('storage-slider').value,
+                    duration: document.getElementById('duration-selector').value,
+                    price: document.getElementById('final-price').textContent
+                };
+                
+                const usdtAddress = 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t';
+                const qrCodeContainer = document.getElementById('qr-code');
+                qrCodeContainer.innerHTML = '';
+                const qrCodeImg = document.createElement('img');
+                qrCodeImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${usdtAddress}&bgcolor=ffffff&color=030303&qzone=1`;
+                qrCodeContainer.appendChild(qrCodeImg);
+
+                document.getElementById('payment-amount').textContent = currentOrder.price;
+                modalOrder.classList.add('hidden');
+                modalPayment.classList.remove('hidden');
+            });
+            
+            // Copy address logic
+            document.getElementById('copy-address-button').addEventListener('click', () => {
+                const address = document.getElementById('usdt-address').textContent;
+                navigator.clipboard.writeText(address).then(() => {
+                    const msg = document.getElementById('copy-confirm-msg');
+                    msg.classList.remove('hidden');
+                    setTimeout(() => {
+                        msg.classList.add('hidden');
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Failed to copy text: ', err);
+                });
+            });
+
+            async function sendTelegramMessage(message) {
+                const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            chat_id: TELEGRAM_CHAT_ID,
+                            text: message,
+                            parse_mode: 'Markdown'
+                        }),
+                    });
+                    const data = await response.json();
+                    if (!data.ok) {
+                        console.error('Telegram API error:', data.description);
+                    }
+                } catch (error) {
+                    console.error('Failed to send Telegram message:', error);
+                }
+            }
+            
+            // Advanced Form Validation
+            const emailInput = document.getElementById('email');
+            const txHashInput = document.getElementById('tx-hash');
+            const emailError = document.getElementById('email-error');
+            const txHashError = document.getElementById('tx-hash-error');
+            
+            function validateForm() {
+                let isValid = true;
+                
+                // Email validation
+                const email = emailInput.value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!email) {
+                    emailError.textContent = 'Email is required.';
+                    emailError.classList.remove('hidden');
+                    isValid = false;
+                } else if (!emailRegex.test(email)) {
+                     emailError.textContent = 'Please enter a valid email format.';
+                     emailError.classList.remove('hidden');
+                     isValid = false;
+                } else {
+                     emailError.classList.add('hidden');
+                }
+
+                // TX Hash validation
+                const txHash = txHashInput.value.trim();
+                if (!txHash) {
+                    txHashError.textContent = 'Transaction Hash is required.';
+                    txHashError.classList.remove('hidden');
+                    isValid = false;
+                } else if (!/^[a-zA-Z0-9]{64}$/.test(txHash)) {
+                    txHashError.textContent = 'Please enter a valid 64-character TX Hash.';
+                    txHashError.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    txHashError.classList.add('hidden');
+                }
+                
+                return isValid;
+            }
+            
+            submitProofBtn.addEventListener('click', () => {
+                if (!validateForm()) {
+                    return;
+                }
+                
+                const message = `
+*-- CoderVault RDP Order --*
+
+*Plan:* ${currentOrder.name}
+*Total Price:* $${currentOrder.price}
+*Duration:* ${currentOrder.duration} month(s)
+
+*Custom Specs:*
+- *RAM:* ${currentOrder.ram} GB
+- *CPU:* ${currentOrder.cpu} Cores
+- *Storage:* ${currentOrder.storage} GB
+
+*Customer Info:*
+- *Email:* ${emailInput.value.trim()}
+- *TX Hash:* \`${txHashInput.value.trim()}\`
+
+_Timestamp: ${new Date().toUTCString()}_
+                `;
+
+                sendTelegramMessage(message.trim());
+
+                modalPayment.classList.add('hidden');
+                modalConfirmation.classList.remove('hidden');
+                
+                // Clear fields
+                emailInput.value = '';
+                txHashInput.value = '';
+            });
+            
+             // Reviews Logic
+            const allReviews = [
+                { rating: 5, text: "Blazing fast speeds and zero downtime. I can do my work without any interruptions. The no-log policy is the real deal for peace of mind.", author: "Michael S., USA" },
+                { rating: 5, text: "The setup was instant and paying with USDT was a breeze. Full admin access means I can install anything I need. Top-tier service.", author: "Jessica L., USA" },
+                { rating: 4, text: "Solid and reliable. It's my go-to for secure browsing and managing my projects remotely. Highly recommended for anyone who values privacy.", author: "David C., USA" },
+                { rating: 5, text: "Performance is top-notch. I use it for development and testing, and it handles everything I throw at it. The customer support, though I rarely need it, is responsive.", author: "Sven G., Germany" },
+                { rating: 5, text: "Absolutely fantastic service. The connection is stable, and the privacy features are exactly what I was looking for. Worth every penny.", author: "Chen W., Singapore" },
+                { rating: 4, text: "Good value for the price. The machine is powerful enough for my needs. The payment process was straightforward. Would use again.", author: "Alexei P., Russia" },
+                { rating: 5, text: "I've tried several RDP providers, and CoderVault is by far the best. The speed and security are unmatched. The no-log policy gives me total confidence.", author: "John D., UK" },
+                { rating: 5, text: "Excellent for remote work. I can access my desktop from anywhere without any lag. It's like having my office computer with me all the time.", author: "Isabelle M., France" },
+                { rating: 4, text: "Very happy with the service. The RDP was provisioned quickly, and it's been running smoothly ever since. A reliable choice for professionals.", author: "Yuki T., Japan" },
+                { rating: 5, text: "The unlimited bandwidth is a huge plus. I transfer large files regularly, and I've never had any issues with speed or throttling. Highly recommended!", author: "Carlos R., Brazil" }
+            ];
+
+            const reviewsGrid = document.getElementById('reviews-grid');
+            const loadMoreBtn = document.getElementById('load-more-reviews');
+            let displayedReviewsCount = 0;
+
+            function renderReview(review) {
+                const reviewCard = document.createElement('div');
+                reviewCard.className = 'glassmorphism p-6 rounded-xl flex flex-col';
+                const ratingHTML = `<span class="filled">★</span>`.repeat(review.rating) + `<span>☆</span>`.repeat(5 - review.rating);
+
+                reviewCard.innerHTML = `
+                    <div class="star-rating text-lg mb-4">
+                        ${ratingHTML}
+                    </div>
+                    <p class="text-gray-300 italic flex-grow">"${review.text}"</p>
+                    <p class="font-bold text-right mt-4">- ${review.author}</p>
+                `;
+                reviewsGrid.appendChild(reviewCard);
+            }
+
+            function loadReviews(count) {
+                const reviewsToLoad = allReviews.slice(displayedReviewsCount, displayedReviewsCount + count);
+                reviewsToLoad.forEach(renderReview);
+                displayedReviewsCount += reviewsToLoad.length;
+
+                if (displayedReviewsCount >= allReviews.length) {
+                    loadMoreBtn.style.display = 'none';
+                }
+            }
+
+            // Initial load
+            loadReviews(3);
+
+            loadMoreBtn.addEventListener('click', () => {
+                loadReviews(3);
+            });
+
+            // Scroll Reveal Logic
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            revealElements.forEach(el => {
+                revealObserver.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
+
